@@ -15,15 +15,21 @@ import {
 import { SERVICES } from '../../data/services';
 import { SITE_CONFIG } from '../../config/site';
 import { buildWhatsAppUrl, generateServiceInquiryMessage } from '../../utils/whatsapp';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '../../utils/seo';
 
-export const metadata: Metadata = {
-  title: 'Layanan Rental Mobil & Travel Malang Raya',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Layanan Rental Mobil & Travel Malang',
   description:
-    'Layanan sewa mobil harian, mingguan, bulanan, dengan sopir, lepas kunci, antar jemput bandara, dan wisata Bromo Batu bersama Sahabat Holiday. WhatsApp 0823 4371 7712.',
-  alternates: {
-    canonical: '/layanan',
-  },
-};
+    'Layanan sewa mobil harian, sopir, lepas kunci, antar jemput bandara, dan travel Bromo Batu Malang Raya bersama Sahabat Holiday. Hubungi 0823 4371 7712.',
+  path: '/layanan',
+  keywords: [
+    'Layanan rental mobil Malang',
+    'Sewa mobil lepas kunci Malang',
+    'Rental mobil dengan sopir Malang',
+    'Antar jemput Bandara Juanda Malang',
+    'Paket travel Bromo Batu',
+  ],
+});
 
 const ICON_MAP = {
   Clock,
@@ -37,8 +43,17 @@ const ICON_MAP = {
 };
 
 export default function LayananPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Layanan', path: '/layanan' },
+  ]);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Header */}
       <section className="bg-[#0A2540] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

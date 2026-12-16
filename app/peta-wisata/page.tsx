@@ -1,19 +1,43 @@
 import type { Metadata } from 'next';
 import TourismMapWorkspace from '../../components/tourism-map/TourismMapWorkspace';
 import { SITE_CONFIG } from '../../config/site';
+import { DESTINATIONS } from '../../data/destinations';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildTourismDestinationsJsonLd,
+} from '../../utils/seo';
 
-export const metadata: Metadata = {
-  title: 'Peta Wisata Interaktif Malang Raya – Kota Malang, Batu & Kabupaten Malang',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Peta Wisata Interaktif Malang Raya',
   description:
-    'Jelajahi peta wisata interaktif Malang Raya bersama Sahabat Holiday lengkap dengan rute jalan OSRM, filter destinasi wisata, dan pemesanan armada via WhatsApp 0823 4371 7712.',
-  alternates: {
-    canonical: '/peta-wisata',
-  },
-};
+    'Jelajahi peta wisata Malang, Batu, dan Bromo dengan rute jalan nyata serta pilih armada Sahabat Holiday langsung via WhatsApp 0823 4371 7712.',
+  path: '/peta-wisata',
+  keywords: [
+    'Peta wisata Malang Raya',
+    'Wisata Kota Batu Malang',
+    'Rute wisata Bromo Malang',
+    'Travel wisata Malang Sahabat Holiday',
+  ],
+});
 
 export default function PetaWisataPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Peta Wisata', path: '/peta-wisata' },
+  ]);
+  const destinationsJsonLd = buildTourismDestinationsJsonLd(DESTINATIONS);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationsJsonLd) }}
+      />
       <section className="bg-[#0A2540] py-12 text-white sm:py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-2.5">

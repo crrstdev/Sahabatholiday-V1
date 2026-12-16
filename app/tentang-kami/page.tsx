@@ -6,23 +6,35 @@ import cabinInteriorImg from '../../src/assets/images/travel_cabin_interior_1797
 import { ADVANTAGES } from '../../data/services';
 import { SITE_CONFIG } from '../../config/site';
 import { buildWhatsAppUrl, generateVehicleInquiryMessage } from '../../utils/whatsapp';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '../../utils/seo';
 
-export const metadata: Metadata = {
-  title: 'Tentang Kami – Profil & Komitmen Layanan Malang Raya',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Tentang Rental Mobil Sahabat Holiday',
   description:
-    'Kenali profil, visi, misi, dan komitmen pelayanan Sahabat Holiday sebagai teman terbaik perjalanan Anda untuk rental mobil dan travel di Malang Raya.',
-  alternates: {
-    canonical: '/tentang-kami',
-  },
-};
+    'Kenali profil, visi, misi, dan komitmen layanan Sahabat Holiday sebagai mitra rental mobil dan travel terpercaya di Malang Raya dan Jawa Timur.',
+  path: '/tentang-kami',
+  keywords: [
+    'Profil Sahabat Holiday',
+    'Rental mobil terpercaya Malang',
+    'Jasa travel Malang Raya',
+  ],
+});
 
 export default function TentangKamiPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Tentang Kami', path: '/tentang-kami' },
+  ]);
   const waUrl = buildWhatsAppUrl(
     generateVehicleInquiryMessage({ vehicleName: 'Informasi Perusahaan & Kerja Sama' })
   );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="bg-[#0A2540] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">

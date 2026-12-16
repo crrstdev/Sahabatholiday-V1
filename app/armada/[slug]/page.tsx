@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import VehicleDetailClient from '../../../components/VehicleDetailClient';
 import { VEHICLES, getVehicleBySlug } from '../../../data/vehicles';
-import { SITE_CONFIG } from '../../../config/site';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildVehicleServiceJsonLd,
+} from '../../../utils/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -24,13 +28,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  return {
-    title: `Rental ${vehicle.name} Malang – Kapasitas ${vehicle.capacity}`,
-    description: `${vehicle.shortDescription} Pesan sewa ${vehicle.name} di ${SITE_CONFIG.city} langsung melalui WhatsApp tanpa login.`,
-    alternates: {
-      canonical: `/armada/${vehicle.slug}`,
-    },
-  };
+  return buildPageMetadata({
+    title: `Sewa ${vehicle.name} Malang Raya`,
+    description: `Sewa ${vehicle.name} Malang Raya kapasitas ${vehicle.capacity} di Sahabat Holiday. Armada terawat & nyaman. Hubungi WhatsApp 0823 4371 7712.`,
+    path: `/armada/${vehicle.slug}`,
+    keywords: [
+      `Sewa ${vehicle.name} Malang`,
+      `Rental ${vehicle.name} Malang Raya`,
+      `${vehicle.name} Sahabat Holiday`,
+      'Rental mobil Malang',
+    ],
+  });
 }
 
 export default async function VehicleDetailPage({ params }: PageProps) {
@@ -41,5 +49,24 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <VehicleDetailClient vehicle={vehicle} />;
+  const serviceJsonLd = buildVehicleServiceJsonLd(vehicle);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Armada', path: '/armada' },
+    { name: vehicle.name, path: `/armada/${vehicle.slug}` },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <VehicleDetailClient vehicle={vehicle} />
+    </>
+  );
 }

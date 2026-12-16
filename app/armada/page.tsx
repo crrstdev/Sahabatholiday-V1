@@ -3,23 +3,37 @@ import { MessageCircle } from 'lucide-react';
 import FleetCatalogClient from '../../components/FleetCatalogClient';
 import { SITE_CONFIG } from '../../config/site';
 import { buildWhatsAppUrl, generateVehicleInquiryMessage } from '../../utils/whatsapp';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '../../utils/seo';
 
-export const metadata: Metadata = {
-  title: 'Armada Rental Mobil Malang Raya – Hiace, Avanza, Brio & Elf Long',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Armada Rental Mobil Malang Raya',
   description:
-    'Pilihan lengkap armada rental mobil Sahabat Holiday Malang Raya: Toyota Hiace, Toyota Avanza, Honda Brio, dan Isuzu Elf Long. Hubungi WhatsApp 0823 4371 7712.',
-  alternates: {
-    canonical: '/armada',
-  },
-};
+    'Pilihan armada rental mobil Malang Raya: Toyota Hiace, Toyota Avanza, Honda Brio, dan Isuzu Elf Long bersama Sahabat Holiday. WhatsApp 0823 4371 7712.',
+  path: '/armada',
+  keywords: [
+    'Armada Sahabat Holiday',
+    'Rental Hiace Malang',
+    'Rental Avanza Malang',
+    'Rental Brio Malang',
+    'Rental Elf Long Malang',
+  ],
+});
 
 export default function ArmadaPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Armada', path: '/armada' },
+  ]);
   const consultUrl = buildWhatsAppUrl(
     generateVehicleInquiryMessage({ vehicleName: 'Konsultasi Pilihan Armada' })
   );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Page Header */}
       <section className="bg-[#0A2540] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

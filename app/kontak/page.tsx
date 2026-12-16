@@ -3,23 +3,35 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, ExternalLink } from 'lucide-
 import ContactFormClient from '../../components/ContactFormClient';
 import { SITE_CONFIG } from '../../config/site';
 import { buildWhatsAppUrl, generateVehicleInquiryMessage } from '../../utils/whatsapp';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '../../utils/seo';
 
-export const metadata: Metadata = {
-  title: 'Kontak & Lokasi Kantor Malang Raya',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Kontak & Pool Mobil Malang Raya',
   description:
-    'Hubungi Sahabat Holiday melalui WhatsApp 0823 4371 7712, email, atau kunjungi kantor kami di Jl. Soekarno-Hatta Malang untuk informasi ketersediaan armada dan jadwal travel.',
-  alternates: {
-    canonical: '/kontak',
-  },
-};
+    'Hubungi tim reservasi Sahabat Holiday di Jl. Soekarno-Hatta Malang atau WhatsApp 0823 4371 7712 untuk info ketersediaan armada dan jadwal travel.',
+  path: '/kontak',
+  keywords: [
+    'Kontak Sahabat Holiday Malang',
+    'Pool rental mobil Soekarno Hatta Malang',
+    'WhatsApp rental mobil Malang 0823 4371 7712',
+  ],
+});
 
 export default function KontakPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Kontak', path: '/kontak' },
+  ]);
   const waUrl = buildWhatsAppUrl(
     generateVehicleInquiryMessage({ vehicleName: 'Informasi & Reservasi Kantor' })
   );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <section className="bg-[#0A2540] py-14 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">

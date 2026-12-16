@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '../config/site';
 import { VEHICLES } from '../data/vehicles';
+import { getBaseUrl } from '../utils/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.APP_URL || SITE_CONFIG.website;
+  const baseUrl = getBaseUrl();
   const lastModified = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

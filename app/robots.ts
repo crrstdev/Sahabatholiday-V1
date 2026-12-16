@@ -1,13 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { SITE_CONFIG } from '../config/site';
+import { getBaseUrl } from '../utils/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.APP_URL || SITE_CONFIG.website;
+  const baseUrl = getBaseUrl();
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+      },
+    ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

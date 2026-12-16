@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { MessageCircle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { MessageCircle, ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import Hero from '../components/Hero';
 import RouteFleetExplorer from '../components/RouteFleetExplorer';
 import FleetShowcaseBand from '../components/FleetShowcaseBand';
@@ -11,8 +11,33 @@ import { ADVANTAGES, SERVICES } from '../data/services';
 import { FAQS, TESTIMONIALS, TRAVEL_GALLERY } from '../data/testimonials';
 import { SITE_CONFIG } from '../config/site';
 import { buildWhatsAppUrl, generateVehicleInquiryMessage } from '../utils/whatsapp';
+import { buildFaqPageJsonLd } from '../utils/seo';
+
+const COVERAGE_AREAS = [
+  {
+    region: 'Kota Malang',
+    summary:
+      'Penjemputan cepat di Lowokwaru, Klojen, Blimbing, Sukun, Kedungkandang, Stasiun Malang Kota Baru, hingga Kayutangan Heritage.',
+  },
+  {
+    region: 'Kota Wisata Batu',
+    summary:
+      'Layanan wisata harian ke Kecamatan Batu, Junrejo, Bumiaji, Jatim Park 1–3, Museum Angkut, Paralayang Gunung Banyak, dan Selecta.',
+  },
+  {
+    region: 'Kabupaten Malang & Bromo',
+    summary:
+      'Rute fleksibel menuju Singosari, Lawang, Kepanjen, Tumpang, jalur wisata Gunung Bromo Sunrise, serta Pantai Balekambang dan Tiga Warna.',
+  },
+  {
+    region: 'Bandara & Lintas Jawa Timur',
+    summary:
+      'Antar jemput Bandara Abdulrachman Saleh, Bandara Juanda Surabaya, Stasiun Gubeng, serta perjalanan dinas ke Surabaya, Banyuwangi, dan Bali.',
+  },
+];
 
 export default function HomePage() {
+  const faqJsonLd = buildFaqPageJsonLd(FAQS);
   const ctaWaUrl = buildWhatsAppUrl(
     generateVehicleInquiryMessage({
       vehicleName: 'Konsultasi Rental Mobil & Travel Malang',
@@ -21,6 +46,10 @@ export default function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Hero />
 
       <RouteFleetExplorer />
@@ -307,8 +336,56 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Cakupan Wilayah Layanan Malang Raya & Jawa Timur */}
+      <section
+        aria-labelledby="coverage-heading"
+        className="border-t border-slate-200 bg-[#F4F8FB] py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wide text-[#0A2540]">
+                Jangkauan Layanan Resmi · {SITE_CONFIG.companyName}
+              </p>
+              <h2
+                id="coverage-heading"
+                className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0A2540] sm:text-3xl text-balance"
+              >
+                Cakupan Wilayah Layanan Malang Raya &amp; Jawa Timur
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Armada Toyota Hiace, Toyota Avanza, Honda Brio, dan Isuzu Elf Long siap melayani
+                penjemputan dari hotel, stasiun, bandara, hingga tujuan wisata di seluruh Jawa Timur.
+              </p>
+            </div>
+            <Link
+              href="/armada"
+              className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#0A2540] hover:underline whitespace-nowrap shrink-0"
+            >
+              <span>Lihat Semua Armada</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {COVERAGE_AREAS.map((area) => (
+              <article
+                key={area.region}
+                className="rounded-xl border border-slate-200 bg-white p-5"
+              >
+                <div className="flex items-center gap-2 text-[#0A2540]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#F5B700]" aria-hidden="true" />
+                  <h3 className="font-display text-base font-bold">{area.region}</h3>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{area.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA WhatsApp Banner */}
-      <section aria-labelledby="final-cta-heading" className="border-t border-slate-200 bg-[#F4F8FB] py-14 sm:py-16">
+      <section aria-labelledby="final-cta-heading" className="border-t border-slate-200 bg-white py-14 sm:py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div className="max-w-2xl space-y-2">
             <h2
