@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
+import { Phone, MapPin, Clock, MessageCircle } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { buildWhatsAppUrl, generateVehicleInquiryMessage } from '../utils/whatsapp';
 
@@ -106,15 +106,6 @@ export default function Footer() {
                   className="hover:text-[#F5B700] transition-colors tabular-nums"
                 >
                   {SITE_CONFIG.whatsappDisplay}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#F5B700]" aria-hidden="true" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-[#F5B700] transition-colors break-all"
-                >
-                  {SITE_CONFIG.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
