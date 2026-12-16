@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sahabat Holiday</string>
+    <string name="tagline">Teman Terbaik Perjalanan Anda</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_fleet">Armada</string>
+    <string name="nav_map">Peta</string>
+    <string name="nav_services">Layanan</string>
+    <string name="nav_contact">Kontak</string>
+    <string name="cd_brand_logo">Logo Sahabat Holiday</string>
+    <string name="cd_whatsapp_fab">Hubungi Admin via WhatsApp</string>
+    <string name="cd_back">Kembali</string>
+</resources>
